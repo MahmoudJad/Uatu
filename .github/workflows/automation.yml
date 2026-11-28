@@ -1,0 +1,59 @@
+name: Arabic Content Engine (Blogger)
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [normal, dry-run, discover-only]
+        default: normal
+
+permissions:
+  contents: write   # push state.db to the `state` branch
+
+concurrency:
+  group: content-engine
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Restore state
+        run: git fetch -q origin state && git show FETCH_HEAD:state.db > state.db || echo "no state yet"
+
+      - name: Run pipeline
+        run: |
+          case "${{ inputs.mode }}" in
+            dry-run) python -m app.main --dry-run ;;
+            discover-only) python -m app.main --discover-only ;;
+            *) python -m app.main ;;
+          esac
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+
+      - name: Save state
+        if: always()
+        run: bash scripts/push_state.sh
+
+      - name: Upload dry-run articles
+        if: always() && inputs.mode == 'dry-run'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dry-run-articles
+          path: out/
+          if-no-files-found: ignore

@@ -1,0 +1,37 @@
+# Topics to cover. `label` is the Blogger label every article in that topic gets first.
+topics:
+  - name: Artificial Intelligence
+    keywords: ["artificial intelligence", "LLM", "generative AI", "machine learning", "deep learning", "neural network", "AI ethics"]
+    label: الذكاء الاصطناعي
+  - name: Cybersecurity
+    keywords: ["cybersecurity", "data breach", "ransomware", "malware", "phishing", "zero-day", "APT"]
+    label: الأمن السيبراني
+  - name: Cloud Computing
+    keywords: ["cloud computing", "AWS", "Azure", "Google Cloud", "serverless", "cloud security", "multi-cloud"]
+    label: الحوسبة السحابية
+  - name: Software Development
+    keywords: ["software development", "programming", "DevOps", "agile", "CI/CD", "version control", "software engineering"]
+    label: تطوير البرمجيات
+
+# Publisher RSS feeds you have checked are OK to use for research (most reliable source of article text).
+feeds: []
+
+discovery:
+  lookback_hours: 48
+  max_candidates_per_topic: 30
+  cluster_similarity: 70        # rapidfuzz token_set_ratio threshold for "same story"
+
+generation:
+  max_articles_per_run: 1       # start low; raise after reviewing quality
+  max_articles_per_day: 4
+  min_sources_per_article: 3
+  max_sources_per_article: 6
+  target_word_count: 1200
+  max_labels: 6
+  on_unsupported_claims: warn   # warn = draft with a red warning box; reject = skip
+
+claude:
+  model: claude-sonnet-5-5
+  effort: medium
+  max_output_tokens: 16000
+  daily_token_budget: 400000    # input+output tokens per UTC day; run stops when reached
