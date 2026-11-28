@@ -1,4 +1,6 @@
-# Arabic Content Engine (Blogger)
+# Uatu
+
+AI-powered content intelligence and Arabic article generation engine for Blogger.
 
 Every 6 hours: finds trending tech stories → researches ≥3 independent sources → Claude writes an original Modern Standard Arabic article → checks it → saves it as a **Blogger draft**. A human reviews and publishes.
 
@@ -24,7 +26,7 @@ discover (Google News RSS signals, GDELT, your feeds)
 
 1. **Clone and install:**
    ```bash
-   git clone https://github.com/<you>/<repo>.git && cd <repo>
+   git clone https://github.com/MahmoudJad/Uatu.git && cd Uatu
    uv venv -p 3.12 .venv && uv pip install -p .venv -r requirements.txt
    cp .env.example .env   # fill in values as you go; no spaces after "="
    ```
@@ -74,3 +76,7 @@ The run summary lists each draft with its edit link, a suggested **custom permal
 Topics/keywords/labels, extra publisher feeds, drafts per run/day, target length, `on_unsupported_claims` (`warn` or `reject`), Claude model/effort and `daily_token_budget`.
 
 Cost guide: about $0.40–0.50 per article on `claude-opus-5-5` (write + verify, more when a rewrite happens), plus about $0.03 per run for story grouping.
+
+## License
+
+Public domain ([The Unlicense](LICENSE)).
