@@ -35,7 +35,7 @@ def google_news(topic, limit):
 
 
 def gdelt(topic, limit, lookback_hours):
-    terms = " OR ".join(f'"{k}"' if " " in k else k for k in topic["keywords"])
+    terms = " OR ".join(k if k.isalnum() else f'"{k}"' for k in topic["keywords"])  # GDELT rejects bare dashes etc.
     query = f"({terms})" if len(topic["keywords"]) > 1 else terms
     r = net.get("https://api.gdeltproject.org/api/v2/doc/doc", params={
         "query": f"{query} sourcelang:english", "mode": "artlist", "format": "json",
