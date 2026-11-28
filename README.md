@@ -1,6 +1,6 @@
 # Uatu
 
-AI-powered content intelligence and Arabic article generation engine for Blogger.
+is an AI-powered Content Intelligence Engine that monitors trending topics across the web, researches information from multiple sources, and transforms insights into original, SEO-optimized Arabic articles using Google Gemini. It automatically generates content in Modern Standard Arabic (فصحى) and publishes it as WordPress drafts for human review, powered by Python and GitHub Actions.
 
 Every 6 hours: finds trending tech stories → researches ≥3 independent sources → Claude writes an original Modern Standard Arabic article → checks it → saves it as a **Blogger draft**. A human reviews and publishes.
 
