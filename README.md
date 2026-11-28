@@ -79,4 +79,4 @@ Cost guide: about $0.40–0.50 per article on `claude-opus-5-5` (write + verify,
 
 ## License
 
-Public domain ([The Unlicense](LICENSE)).
+Not Allowed for anyone to reuse it without permission from [Mahmoud ElGaml](https://www.facebook.com/MahmoudElg4ml)
